@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Unicorn Renderer - Implementation #2</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      #app {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .info {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        color: white;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        max-width: 300px;
+      }
+
+      .info h2 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+        color: #ff69b4;
+      }
+
+      .info p {
+        margin: 5px 0;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas></canvas>
+    </div>
+    
+    <div class="info">
+      <h2>🦄 Implementation #2</h2>
+      <p>Low-poly geometric unicorn with:</p>
+      <p>✨ Particle sparkles</p>
+      <p>🎨 Vibrant pastel lighting</p>
+      <p>📹 Dynamic camera orbit</p>
+      <p>🎭 Smooth animations</p>
+    </div>
+
+    <script type="module" src="/src/index2.ts"></script>
+  </body>
+</html>
