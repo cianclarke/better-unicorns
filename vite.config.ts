@@ -26,10 +26,6 @@ export default defineConfig({
   ],
   build: {
     rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        implementation2: resolve(__dirname, 'index2.html')
-      },
       output: {
         // Optimize chunk file names
         chunkFileNames: 'chunks/[name]-[hash].js',

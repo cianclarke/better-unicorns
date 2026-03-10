@@ -5,10 +5,36 @@ export class ProceduralUnicornGenerator2 {
   private unicornGroup: THREE.Group;
   private particles: THREE.Points;
   private time: number = 0;
+  private bodyMaterial: THREE.MeshStandardMaterial;
+  private maneMaterials: THREE.MeshStandardMaterial[] = [];
+  private hornMaterial: THREE.MeshStandardMaterial;
+  private tailMaterial: THREE.MeshStandardMaterial;
 
   constructor(scene: THREE.Scene) {
     this.scene = scene;
     this.unicornGroup = new THREE.Group();
+    
+    // Initialize materials
+    this.bodyMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffd1dc,
+      roughness: 0.3,
+      metalness: 0.2,
+    });
+    
+    this.hornMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffd700,
+      emissive: 0xffaa00,
+      emissiveIntensity: 0.5,
+      roughness: 0.1,
+      metalness: 0.8,
+    });
+    
+    this.tailMaterial = new THREE.MeshStandardMaterial({
+      color: 0xff69b4,
+      roughness: 0.5,
+      metalness: 0.3,
+    });
+    
     this.particles = this.createParticles();
     this.buildUnicorn();
   }
@@ -16,19 +42,14 @@ export class ProceduralUnicornGenerator2 {
   private buildUnicorn(): void {
     // Body - main torso
     const bodyGeometry = new THREE.BoxGeometry(2, 1.2, 1);
-    const bodyMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffd1dc,
-      roughness: 0.3,
-      metalness: 0.2,
-    });
-    const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+    const body = new THREE.Mesh(bodyGeometry, this.bodyMaterial);
     body.position.set(0, 1.5, 0);
     body.castShadow = true;
     this.unicornGroup.add(body);
 
     // Neck
     const neckGeometry = new THREE.BoxGeometry(0.6, 1, 0.6);
-    const neck = new THREE.Mesh(neckGeometry, bodyMaterial);
+    const neck = new THREE.Mesh(neckGeometry, this.bodyMaterial);
     neck.position.set(0.8, 2, 0);
     neck.rotation.z = -0.3;
     neck.castShadow = true;
@@ -36,28 +57,21 @@ export class ProceduralUnicornGenerator2 {
 
     // Head
     const headGeometry = new THREE.BoxGeometry(0.8, 0.8, 0.7);
-    const head = new THREE.Mesh(headGeometry, bodyMaterial);
+    const head = new THREE.Mesh(headGeometry, this.bodyMaterial);
     head.position.set(1.3, 2.6, 0);
     head.castShadow = true;
     this.unicornGroup.add(head);
 
     // Snout
     const snoutGeometry = new THREE.BoxGeometry(0.5, 0.4, 0.5);
-    const snout = new THREE.Mesh(snoutGeometry, bodyMaterial);
+    const snout = new THREE.Mesh(snoutGeometry, this.bodyMaterial);
     snout.position.set(1.7, 2.4, 0);
     snout.castShadow = true;
     this.unicornGroup.add(snout);
 
     // Horn - magical!
     const hornGeometry = new THREE.ConeGeometry(0.15, 0.8, 4);
-    const hornMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffd700,
-      emissive: 0xffaa00,
-      emissiveIntensity: 0.5,
-      roughness: 0.1,
-      metalness: 0.8,
-    });
-    const horn = new THREE.Mesh(hornGeometry, hornMaterial);
+    const horn = new THREE.Mesh(hornGeometry, this.hornMaterial);
     horn.position.set(1.5, 3.3, 0);
     horn.rotation.z = -0.5;
     horn.castShadow = true;
@@ -68,13 +82,13 @@ export class ProceduralUnicornGenerator2 {
 
     // Ears
     const earGeometry = new THREE.ConeGeometry(0.15, 0.4, 3);
-    const leftEar = new THREE.Mesh(earGeometry, bodyMaterial);
+    const leftEar = new THREE.Mesh(earGeometry, this.bodyMaterial);
     leftEar.position.set(1.2, 3.1, -0.25);
     leftEar.rotation.z = -0.3;
     leftEar.castShadow = true;
     this.unicornGroup.add(leftEar);
 
-    const rightEar = new THREE.Mesh(earGeometry, bodyMaterial);
+    const rightEar = new THREE.Mesh(earGeometry, this.bodyMaterial);
     rightEar.position.set(1.2, 3.1, 0.25);
     rightEar.rotation.z = -0.3;
     rightEar.castShadow = true;
@@ -116,14 +130,9 @@ export class ProceduralUnicornGenerator2 {
 
     // Tail - multiple segments for flow
     const tailSegmentGeometry = new THREE.BoxGeometry(0.2, 0.6, 0.2);
-    const tailMaterial = new THREE.MeshStandardMaterial({
-      color: 0xff69b4,
-      roughness: 0.5,
-      metalness: 0.3,
-    });
 
     for (let i = 0; i < 3; i++) {
-      const segment = new THREE.Mesh(tailSegmentGeometry, tailMaterial);
+      const segment = new THREE.Mesh(tailSegmentGeometry, this.tailMaterial);
       segment.position.set(-1.2 - i * 0.3, 1.8 - i * 0.2, 0);
       segment.rotation.z = 0.3 + i * 0.2;
       segment.castShadow = true;
@@ -141,6 +150,7 @@ export class ProceduralUnicornGenerator2 {
         roughness: 0.4,
         metalness: 0.2,
       });
+      this.maneMaterials.push(maneMaterial);
       const maneSegment = new THREE.Mesh(maneGeometry, maneMaterial);
       maneSegment.position.set(0.9 - i * 0.2, 2.5 + Math.sin(i) * 0.2, -0.4);
       maneSegment.rotation.z = -0.2;
@@ -231,6 +241,26 @@ export class ProceduralUnicornGenerator2 {
 
   public getGroup(): THREE.Group {
     return this.unicornGroup;
+  }
+
+  public setBodyColor(color: string): void {
+    this.bodyMaterial.color.set(color);
+  }
+
+  public setManeColor(color: string): void {
+    this.maneMaterials.forEach(material => {
+      material.color.set(color);
+    });
+  }
+
+  public setHornColor(color: string): void {
+    this.hornMaterial.color.set(color);
+    this.hornMaterial.emissive.set(color);
+    this.hornMaterial.emissiveIntensity = 0.3;
+  }
+
+  public setTailColor(color: string): void {
+    this.tailMaterial.color.set(color);
   }
 
   public dispose(): void {

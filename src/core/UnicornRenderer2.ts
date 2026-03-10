@@ -1,17 +1,20 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ProceduralUnicornGenerator2 } from '../models/ProceduralUnicornGenerator2';
 
 export class UnicornRenderer2 {
   private renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
   private camera: THREE.PerspectiveCamera;
+  private controls: OrbitControls;
   private unicornGenerator: ProceduralUnicornGenerator2;
   private platform: THREE.Mesh;
   private animationId: number | null = null;
   private clock: THREE.Clock;
-  private cameraAngle: number = 0;
+  private autoRotate: boolean = true;
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement, autoRotate: boolean = true) {
+    this.autoRotate = autoRotate;
     this.clock = new THREE.Clock();
 
     // Renderer setup
@@ -39,8 +42,20 @@ export class UnicornRenderer2 {
       0.1,
       1000
     );
-    this.camera.position.set(5, 3, 5);
+    this.camera.position.set(6, 4, 6);
     this.camera.lookAt(0, 1.5, 0);
+
+    // OrbitControls for zoom and pan
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.target.set(0, 1.5, 0);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.05;
+    this.controls.minDistance = 3;
+    this.controls.maxDistance = 15;
+    this.controls.maxPolarAngle = Math.PI / 2 + 0.3;
+    this.controls.minPolarAngle = 0.3;
+    this.controls.autoRotate = this.autoRotate;
+    this.controls.autoRotateSpeed = 2.0;
 
     // Lighting
     this.setupLighting();
@@ -148,13 +163,8 @@ export class UnicornRenderer2 {
     // Animate unicorn
     this.unicornGenerator.animate(deltaTime);
 
-    // Camera orbit
-    this.cameraAngle += deltaTime * 0.3;
-    const radius = 7;
-    this.camera.position.x = Math.cos(this.cameraAngle) * radius;
-    this.camera.position.z = Math.sin(this.cameraAngle) * radius;
-    this.camera.position.y = 3 + Math.sin(this.cameraAngle * 0.5) * 0.5;
-    this.camera.lookAt(0, 1.5, 0);
+    // Update controls (handles auto-rotate and damping)
+    this.controls.update();
 
     // Rotate platform slowly
     this.platform.rotation.y += deltaTime * 0.1;
@@ -176,10 +186,38 @@ export class UnicornRenderer2 {
     }
   }
 
+  public setBodyColor(color: string): void {
+    this.unicornGenerator.setBodyColor(color);
+  }
+
+  public setManeColor(color: string): void {
+    this.unicornGenerator.setManeColor(color);
+  }
+
+  public setHornColor(color: string): void {
+    this.unicornGenerator.setHornColor(color);
+  }
+
+  public setTailColor(color: string): void {
+    this.unicornGenerator.setTailColor(color);
+  }
+
+  public toggleAutoRotate(): void {
+    this.autoRotate = !this.autoRotate;
+    this.controls.autoRotate = this.autoRotate;
+  }
+
+  public resetCamera(): void {
+    this.camera.position.set(6, 4, 6);
+    this.controls.target.set(0, 1.5, 0);
+    this.controls.update();
+  }
+
   public dispose(): void {
     this.stop();
     window.removeEventListener('resize', this.handleResize.bind(this));
     
+    this.controls.dispose();
     this.unicornGenerator.dispose();
     
     this.platform.geometry.dispose();

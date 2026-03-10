@@ -290,18 +290,15 @@
 </head>
 <body>
   <header>
-    <h1>🦄 Unicorn 3D Renderer - Implementation #1</h1>
-    <p class="subtitle">Interactive 3D visualization with customizable colors and poses</p>
-    <button onclick="window.location.href='/index2.html'" style="position: absolute; top: 20px; right: 20px; padding: 10px 20px; background: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">
-      Switch to Implementation #2
-    </button>
+    <h1>🦄 Unicorn 3D Renderer</h1>
+    <p class="subtitle">Low-poly geometric unicorn with vibrant lighting and particle effects</p>
   </header>
 
   <main>
     <div id="renderer-container">
       <div id="loading-overlay">
         <div class="spinner"></div>
-        <p>Loading unicorn model...</p>
+        <p>Generating unicorn...</p>
       </div>
     </div>
 
@@ -329,16 +326,18 @@
       </div>
 
       <div class="control-section">
-        <h2>Pose Selection</h2>
-        <div class="pose-buttons">
-          <button class="pose-btn active" data-pose="standing">Standing</button>
-          <button class="pose-btn" data-pose="rearing">Rearing</button>
-          <button class="pose-btn" data-pose="galloping">Galloping</button>
+        <h2>Additional Colors</h2>
+        <div class="color-control">
+          <label for="tail-color">Tail Color</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="tail-color" value="#ff69b4">
+          </div>
         </div>
       </div>
 
       <div class="control-section">
         <h2>Camera Controls</h2>
+        <button class="camera-button" id="toggle-rotation">Toggle Auto-Rotate</button>
         <button class="camera-button" id="reset-camera">Reset Camera</button>
       </div>
 
@@ -346,15 +345,16 @@
 
       <div class="info-box">
         <strong>Controls:</strong>
-        • Drag to rotate<br>
-        • Scroll to zoom<br>
-        • Pinch to zoom (touch)
+        🖱️ Drag to rotate<br>
+        🔍 Scroll to zoom<br>
+        🤚 Right-drag to pan<br>
+        ✨ Toggle auto-rotate
       </div>
     </aside>
   </main>
 
   <script type="module">
-    import { UnicornRenderer } from './src/index.ts';
+    import { UnicornRenderer2 } from './src/core/UnicornRenderer2.ts';
 
     // Get DOM elements
     const container = document.getElementById('renderer-container');
@@ -364,8 +364,9 @@
     const bodyColorInput = document.getElementById('body-color');
     const maneColorInput = document.getElementById('mane-color');
     const hornColorInput = document.getElementById('horn-color');
+    const tailColorInput = document.getElementById('tail-color');
     
-    const poseButtons = document.querySelectorAll('.pose-btn');
+    const toggleRotationButton = document.getElementById('toggle-rotation');
     const resetCameraButton = document.getElementById('reset-camera');
 
     // Initialize renderer
@@ -384,50 +385,19 @@
     }
 
     // Initialize the unicorn renderer
-    async function initRenderer() {
+    function initRenderer() {
       try {
         console.log('Initializing Unicorn Renderer...');
         
-        renderer = new UnicornRenderer({
-          container: container,
-          modelUrl: '/models/unicorn.glb',
-          initialColors: {
-            body: '#ffffff',
-            mane: '#ff69b4',
-            horn: '#ffd700'
-          },
-          enableShadows: true,
-          autoRotate: false,
-          qualityPreset: 'auto'
-        });
-
-        // Set up event listeners
-        renderer.on('initialized', (event) => {
-          console.log('Renderer initialized:', event);
-          loadingOverlay.classList.add('hidden');
-          showStatus('Unicorn loaded successfully!', 'success');
-        });
-
-        renderer.on('modelLoaded', (event) => {
-          console.log('Model loaded:', event);
-        });
-
-        renderer.on('colorChanged', (event) => {
-          console.log('Color changed:', event.data);
-        });
-
-        renderer.on('poseChanged', (event) => {
-          console.log('Pose changed:', event.data);
-          showStatus(`Pose changed to: ${event.data.pose}`, 'success');
-        });
-
-        renderer.on('error', (event) => {
-          console.error('Renderer error:', event.data.error);
-          showStatus(`Error: ${event.data.error.message}`, 'error');
-        });
-
-        // Initialize the renderer
-        await renderer.init();
+        // Create canvas element
+        const canvas = document.createElement('canvas');
+        container.appendChild(canvas);
+        
+        renderer = new UnicornRenderer2(canvas, true);
+        renderer.start();
+        
+        loadingOverlay.classList.add('hidden');
+        showStatus('Unicorn loaded successfully!', 'success');
 
       } catch (error) {
         console.error('Failed to initialize renderer:', error);
@@ -447,73 +417,45 @@
     // Color change handlers
     bodyColorInput.addEventListener('input', (e) => {
       if (renderer) {
-        try {
-          renderer.setBodyColor(e.target.value);
-        } catch (error) {
-          console.error('Error setting body color:', error);
-          showStatus('Failed to change body color', 'error');
-        }
+        renderer.setBodyColor(e.target.value);
+        showStatus('Body color updated!', 'success');
       }
     });
 
     maneColorInput.addEventListener('input', (e) => {
       if (renderer) {
-        try {
-          renderer.setManeColor(e.target.value);
-        } catch (error) {
-          console.error('Error setting mane color:', error);
-          showStatus('Failed to change mane color', 'error');
-        }
+        renderer.setManeColor(e.target.value);
+        showStatus('Mane color updated!', 'success');
       }
     });
 
     hornColorInput.addEventListener('input', (e) => {
       if (renderer) {
-        try {
-          renderer.setHornColor(e.target.value);
-        } catch (error) {
-          console.error('Error setting horn color:', error);
-          showStatus('Failed to change horn color', 'error');
-        }
+        renderer.setHornColor(e.target.value);
+        showStatus('Horn color updated!', 'success');
       }
     });
 
-    // Pose button handlers
-    poseButtons.forEach(button => {
-      button.addEventListener('click', async () => {
-        if (!renderer) return;
+    tailColorInput.addEventListener('input', (e) => {
+      if (renderer) {
+        renderer.setTailColor(e.target.value);
+        showStatus('Tail color updated!', 'success');
+      }
+    });
 
-        const pose = button.dataset.pose;
-        
-        // Update active state
-        poseButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-
-        // Disable buttons during transition
-        poseButtons.forEach(btn => btn.disabled = true);
-
-        try {
-          await renderer.setPose(pose);
-        } catch (error) {
-          console.error('Error setting pose:', error);
-          showStatus(`Failed to change pose: ${error.message}`, 'error');
-        } finally {
-          // Re-enable buttons
-          poseButtons.forEach(btn => btn.disabled = false);
-        }
-      });
+    // Toggle rotation handler
+    toggleRotationButton.addEventListener('click', () => {
+      if (renderer) {
+        renderer.toggleAutoRotate();
+        showStatus('Auto-rotate toggled!', 'success');
+      }
     });
 
     // Camera reset handler
     resetCameraButton.addEventListener('click', () => {
       if (renderer) {
-        try {
-          renderer.resetCamera();
-          showStatus('Camera reset to default position', 'success');
-        } catch (error) {
-          console.error('Error resetting camera:', error);
-          showStatus('Failed to reset camera', 'error');
-        }
+        renderer.resetCamera();
+        showStatus('Camera reset to default position', 'success');
       }
     });
 

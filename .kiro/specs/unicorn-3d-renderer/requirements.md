@@ -2,16 +2,19 @@
 
 ## Introduction
 
-This document specifies the requirements for a browser-based 3D rendering engine capable of displaying unicorns in various configurations. The system will provide an interactive 3D visualization platform that allows users to view and manipulate unicorn models with different attributes, poses, and visual properties.
+This document specifies the requirements for a browser-based multiplayer 3D unicorn battle game. The system will provide an arena where players control unicorns, competing to line up charges against opponents. Players can move using keyboard controls, charge at enemies, and defend by jumping. The game supports both human players and bot NPCs, with a Minecraft-inspired visual style.
 
 ## Glossary
 
-- **Rendering Engine**: The core system responsible for displaying 3D graphics in the browser
-- **Unicorn Model**: A 3D geometric representation of a unicorn with associated textures and materials
-- **Configuration**: A set of parameters defining the appearance and state of a unicorn (e.g., color, pose, accessories)
-- **Scene**: The 3D environment containing the camera, lights, and rendered objects
-- **Viewport**: The HTML canvas element where the 3D scene is displayed
-- **Camera Controls**: User interface mechanisms for navigating the 3D view (rotate, zoom, pan)
+- **Game Engine**: The core system responsible for game logic, physics, and 3D rendering in the browser
+- **Player Unicorn**: The 3D unicorn model controlled by the human player
+- **Bot Unicorn**: An AI-controlled unicorn opponent
+- **Arena**: The 3D game environment where unicorns compete
+- **Charge**: A special attack move where a unicorn rushes forward at high speed to hit opponents
+- **Defend**: A defensive jump action that allows unicorns to avoid incoming charges
+- **Game Session**: An active game instance with one or more players and bots
+- **Viewport**: The HTML canvas element where the 3D game is displayed
+- **Camera System**: The third-person camera that follows the player's unicorn
 
 ## Requirements
 
@@ -63,32 +66,12 @@ This document specifies the requirements for a browser-based 3D rendering engine
 
 ### Requirement 5
 
-**User Story:** As a user, I want the 3d model of a unicorn to look realistic. I want the rendered 3d model to map as accurately as possible to what a unicorn should look like. 
+**User Story:** As a user, I want the 3D model of a unicorn to look realistic, so that the rendered model accurately represents what a unicorn should look like
 
 #### Acceptance Criteria
 
-1.	Looks like a unicorn
-Horse-like body, four legs, mane & tail, one horn centered on the forehead.
-Verification: Side + front screenshots clearly show these features.
-2.	Loads cleanly
-Three.js loads it with no console errors/warnings.
-3.	Lightweight geometry
-≤ 20k triangles (target) — hard cap 25k.
-Single skinned mesh or a few meshes; draw calls ≤ 10.
-Verification: Inspect with Three.js stats/inspector.
-Simple, compatible materials
-Only MeshStandardMaterial (PBR) or flat colors.
-≤ 3 materials total (e.g., body, horn, eyes/hair).
-Textures ≤ 2048×2048 (2K); PNG or JPEG; normal map optional.
-Verification: Material names visible; renders correctly under default env.
-5.	Scale & orientation
-Reasonable horse scale (roughly 2–3 m nose-to-tail).
-Y-up, -Z forward, feet sit on y = 0.
-Verification: Three.js scene units & bounding box check.
-6.	Basic presentation
-Ships with a minimal Three.js demo (HTML/JS) that:
-Loads the model,
-Uses OrbitControls,
-Adds one directional light + an environment map,
-Centers model and frames it (Box3 fit).
-Verification: Demo runs locally and shows a well-lit model.
+1. THE Unicorn Model SHALL include a horse-like body with four legs, a mane, a tail, and one horn centered on the forehead
+2. WHEN the Rendering Engine loads the Unicorn Model, THE Rendering Engine SHALL complete loading without generating console errors or warnings
+3. THE Unicorn Model SHALL have dimensions between 2 and 3 meters from nose to tail
+4. THE Unicorn Model SHALL be oriented with Y-axis up, negative Z-axis forward, and feet positioned at y equals 0
+5. THE Rendering Engine SHALL provide a demonstration page that loads the Unicorn Model, implements OrbitControls, includes one directional light, and centers the model in the Viewport
