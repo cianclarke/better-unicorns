@@ -1,0 +1,27 @@
+{
+  "context": "Evaluates correct use of setHornColor() which uniquely sets both the base color and the emissive color of the horn material. The emissive glow is specific to the horn and should not be applied to other parts.",
+  "type": "weighted_checklist",
+  "capability_tested": "Horn Color Customization with Emissive",
+  "checklist": [
+    {
+      "name": "setHornColor() called",
+      "description": "renderer.setHornColor(color) is used to change the horn color (not a direct material manipulation)",
+      "max_score": 35
+    },
+    {
+      "name": "Horn-specific method used",
+      "description": "The solution uses the dedicated horn color method rather than a generic color setter, since horn requires special emissive treatment",
+      "max_score": 25
+    },
+    {
+      "name": "Body color uses setBodyColor",
+      "description": "renderer.setBodyColor(color) is used for the body, not setHornColor, demonstrating understanding of the distinct methods",
+      "max_score": 20
+    },
+    {
+      "name": "Color strings passed correctly",
+      "description": "Valid CSS color strings (e.g., '#ff0000') are passed to the color setter methods",
+      "max_score": 20
+    }
+  ]
+}

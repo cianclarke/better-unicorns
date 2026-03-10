@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of the UnicornRenderer2 class constructor to initialize a renderer on a canvas element. Checks that the renderer is instantiated with the correct parameters and that the auto-rotation option is properly handled.",
+  "type": "weighted_checklist",
+  "capability_tested": "Renderer Initialization",
+  "checklist": [
+    {
+      "name": "Correct instantiation",
+      "description": "UnicornRenderer2 is instantiated with a canvas element as the first argument",
+      "max_score": 30
+    },
+    {
+      "name": "Auto-rotate default",
+      "description": "When no second argument is provided, auto-rotation defaults to true (i.e., UnicornRenderer2 is called with only the canvas, or with `true` as second arg)",
+      "max_score": 20
+    },
+    {
+      "name": "Auto-rotate disabled",
+      "description": "When false is passed as the second argument to UnicornRenderer2, auto-rotation is disabled",
+      "max_score": 20
+    },
+    {
+      "name": "Renderer started",
+      "description": "The start() method is called on the renderer instance to begin the animation loop",
+      "max_score": 20
+    },
+    {
+      "name": "Canvas obtained correctly",
+      "description": "The canvas element is obtained from the DOM (e.g., querySelector or getElementById) rather than created programmatically",
+      "max_score": 10
+    }
+  ]
+}

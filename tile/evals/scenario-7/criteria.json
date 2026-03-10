@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of QualityManager's static API including getPreset(), getAutoQuality(), getNextLowerQuality(), and getNextHigherQuality(). QualityManager has no constructor — all methods are static.",
+  "type": "weighted_checklist",
+  "capability_tested": "Quality Presets and Auto-Detection",
+  "checklist": [
+    {
+      "name": "QualityManager.getPreset() called",
+      "description": "QualityManager.getPreset('low'|'medium'|'high') is called as a static method to retrieve named quality settings",
+      "max_score": 25
+    },
+    {
+      "name": "Static access (no instantiation)",
+      "description": "QualityManager methods are called statically (e.g., QualityManager.getPreset(...)) without instantiating the class",
+      "max_score": 20
+    },
+    {
+      "name": "getAutoQuality() used",
+      "description": "QualityManager.getAutoQuality() is called for device-based quality detection",
+      "max_score": 20
+    },
+    {
+      "name": "getNextLowerQuality() / getNextHigherQuality() used",
+      "description": "QualityManager.getNextLowerQuality(current) or getNextHigherQuality(current) is used to navigate between quality levels",
+      "max_score": 20
+    },
+    {
+      "name": "Correct preset values referenced",
+      "description": "The solution correctly references QualityManager.LOW, QualityManager.MEDIUM, or QualityManager.HIGH static properties, or the correct values from getPreset()",
+      "max_score": 15
+    }
+  ]
+}

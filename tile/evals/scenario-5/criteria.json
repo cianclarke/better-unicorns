@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of CameraController, which wraps OrbitControls with specific distance constraints, polar angle limits, and damping. The solution should instantiate CameraController and use its public API rather than manipulating OrbitControls directly.",
+  "type": "weighted_checklist",
+  "capability_tested": "Camera Controller with Constraints",
+  "checklist": [
+    {
+      "name": "CameraController instantiation",
+      "description": "CameraController is instantiated with a THREE.Camera and a DOM element",
+      "max_score": 25
+    },
+    {
+      "name": "Constraints automatically applied",
+      "description": "The solution relies on CameraController's built-in setupConstraints() rather than manually setting minDistance, maxDistance, polar angles on raw OrbitControls",
+      "max_score": 25
+    },
+    {
+      "name": "setAutoRotate() used correctly",
+      "description": "CameraController.setAutoRotate(true/false) is used to control auto-rotation rather than accessing controls.autoRotate directly",
+      "max_score": 20
+    },
+    {
+      "name": "reset() used for camera reset",
+      "description": "CameraController.reset() is called to restore the camera to its default position",
+      "max_score": 20
+    },
+    {
+      "name": "update() called in render loop",
+      "description": "CameraController.update() is called each frame (required when damping is enabled)",
+      "max_score": 10
+    }
+  ]
+}
