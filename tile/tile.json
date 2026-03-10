@@ -1,0 +1,8 @@
+{
+  "name": "cians-nf-workspace/unicorn-3d-renderer",
+  "version": "1.0.0",
+  "docs": "docs/index.md",
+  "describes": "pkg:npm/unicorn-3d-renderer@1.0.0",
+  "summary": "Browser-based 3D rendering engine for interactive procedurally-generated unicorn models built with Three.js",
+  "private": true
+}

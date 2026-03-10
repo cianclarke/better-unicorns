@@ -1,0 +1,27 @@
+{
+  "context": "Evaluates correct integration of the animation system. The solution should use a clock or delta time source to call the animate method on the unicorn generator each frame through the renderer's animation loop.",
+  "type": "weighted_checklist",
+  "capability_tested": "Animation System",
+  "checklist": [
+    {
+      "name": "Renderer started",
+      "description": "renderer.start() is called to activate the internal animation loop, which calls unicornGenerator.animate(deltaTime) each frame",
+      "max_score": 35
+    },
+    {
+      "name": "Delta time source",
+      "description": "The solution relies on the renderer's built-in THREE.Clock (via start()) rather than manually calling animate() with a fixed value, trusting the renderer loop to handle timing",
+      "max_score": 30
+    },
+    {
+      "name": "No manual animate call",
+      "description": "The solution does not attempt to call a low-level animate method directly on the generator — it delegates to the renderer loop",
+      "max_score": 20
+    },
+    {
+      "name": "Single renderer instance",
+      "description": "A single UnicornRenderer2 instance drives the full animation rather than creating multiple instances",
+      "max_score": 15
+    }
+  ]
+}

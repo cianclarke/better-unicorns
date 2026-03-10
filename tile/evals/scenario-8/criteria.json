@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of ModelLoader for glTF model loading with Draco compression support, retry logic, and procedural fallback. The solution must use loadModel() for loading and parseModelParts() for extracting mesh references.",
+  "type": "weighted_checklist",
+  "capability_tested": "GLTF Model Loading with Draco Compression",
+  "checklist": [
+    {
+      "name": "ModelLoader instantiated",
+      "description": "new ModelLoader() is called with no constructor arguments (DRACOLoader is configured internally)",
+      "max_score": 20
+    },
+    {
+      "name": "loadModel() called",
+      "description": "modelLoader.loadModel(url?) is used to load the model — not GLTFLoader directly",
+      "max_score": 25
+    },
+    {
+      "name": "No-URL fallback understood",
+      "description": "The solution demonstrates that calling loadModel() without a URL returns a procedural model (e.g., conditional URL usage)",
+      "max_score": 20
+    },
+    {
+      "name": "parseModelParts() used",
+      "description": "modelLoader.parseModelParts(model) is called to extract body, mane, and horn mesh references from the loaded group",
+      "max_score": 20
+    },
+    {
+      "name": "dispose() called",
+      "description": "modelLoader.dispose() is called when the loader is no longer needed to release DRACOLoader resources",
+      "max_score": 15
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "context": "Evaluates understanding of the particle effects system built into ProceduralUnicornGenerator2. The particles are created automatically at construction and animated via the animate() method. The solution must start the renderer and understand that the particle system is built-in, not a separate API.",
+  "type": "weighted_checklist",
+  "capability_tested": "Particle Effects System",
+  "checklist": [
+    {
+      "name": "Renderer drives particle animation",
+      "description": "The solution uses renderer.start() to activate the loop which internally calls animate(deltaTime) on the generator, animating particles automatically",
+      "max_score": 30
+    },
+    {
+      "name": "No manual particle creation",
+      "description": "The solution does not attempt to create a separate particle system — it relies on the particles created inside ProceduralUnicornGenerator2's constructor",
+      "max_score": 25
+    },
+    {
+      "name": "ProceduralUnicornGenerator2 used",
+      "description": "The solution instantiates ProceduralUnicornGenerator2 (directly or via UnicornRenderer2) which internally creates the particle system",
+      "max_score": 25
+    },
+    {
+      "name": "Particle system properties described",
+      "description": "The solution or its documentation references the 100-particle count, spiral motion, or additive blending — showing awareness of the system's specifics",
+      "max_score": 20
+    }
+  ]
+}

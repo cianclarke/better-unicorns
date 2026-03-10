@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of PerformanceMonitor for FPS tracking and quality recommendations. The solution must call update() each frame, use getFPS() for the rolling average, getRecommendedQuality() for settings, and shouldReduceQuality() for the threshold check.",
+  "type": "weighted_checklist",
+  "capability_tested": "Performance Monitoring",
+  "checklist": [
+    {
+      "name": "PerformanceMonitor instantiated",
+      "description": "PerformanceMonitor is instantiated with no constructor arguments",
+      "max_score": 15
+    },
+    {
+      "name": "update() called per frame",
+      "description": "performanceMonitor.update() is called once per frame in the render loop",
+      "max_score": 25
+    },
+    {
+      "name": "getFPS() used for reading FPS",
+      "description": "performanceMonitor.getFPS() is used to obtain the current rolling average FPS",
+      "max_score": 20
+    },
+    {
+      "name": "getRecommendedQuality() used",
+      "description": "performanceMonitor.getRecommendedQuality() is used to get quality settings based on FPS thresholds",
+      "max_score": 20
+    },
+    {
+      "name": "shouldReduceQuality() used",
+      "description": "performanceMonitor.shouldReduceQuality() is used to decide when to lower quality (returns false until 30 samples collected)",
+      "max_score": 20
+    }
+  ]
+}

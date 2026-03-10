@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of MaterialFactory to create PBR materials with specific roughness and metalness values for each unicorn part. The solution should use the factory methods rather than constructing THREE.MeshStandardMaterial directly.",
+  "type": "weighted_checklist",
+  "capability_tested": "PBR Material Factory",
+  "checklist": [
+    {
+      "name": "MaterialFactory instantiated",
+      "description": "new MaterialFactory() is instantiated (no constructor arguments required)",
+      "max_score": 15
+    },
+    {
+      "name": "createBodyMaterial() used",
+      "description": "materialFactory.createBodyMaterial(color) is called to create the body material",
+      "max_score": 20
+    },
+    {
+      "name": "createHornMaterial() used",
+      "description": "materialFactory.createHornMaterial(color) is called to create the horn material (metalness=0.8, roughness=0.2)",
+      "max_score": 20
+    },
+    {
+      "name": "applyMaterials() used for bulk assignment",
+      "description": "materialFactory.applyMaterials(parts, colors) is used to apply all materials at once when given mesh parts and color config",
+      "max_score": 25
+    },
+    {
+      "name": "Default colors respected",
+      "description": "When calling applyMaterials() with partial color config, the factory applies defaults (#ffffff body, #ff69b4 mane, #ffd700 horn)",
+      "max_score": 20
+    }
+  ]
+}

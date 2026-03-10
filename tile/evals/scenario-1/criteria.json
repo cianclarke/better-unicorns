@@ -1,0 +1,32 @@
+{
+  "context": "Evaluates correct use of UnicornRenderer2's start() and stop() methods to manage the animation loop lifecycle. Checks idempotent start behavior and that stop cleanly halts the loop.",
+  "type": "weighted_checklist",
+  "capability_tested": "Render Loop Start and Stop",
+  "checklist": [
+    {
+      "name": "start() called correctly",
+      "description": "renderer.start() is called to begin the animation loop",
+      "max_score": 25
+    },
+    {
+      "name": "stop() called correctly",
+      "description": "renderer.stop() is called to halt the animation loop",
+      "max_score": 25
+    },
+    {
+      "name": "Idempotent start",
+      "description": "Calling start() when the loop is already running does not duplicate or restart the loop (guarded by animationId null-check)",
+      "max_score": 20
+    },
+    {
+      "name": "Restart after stop",
+      "description": "The renderer can be started again after being stopped without issues",
+      "max_score": 20
+    },
+    {
+      "name": "Active state exposed",
+      "description": "A method or property is exposed that reflects whether the loop is currently running",
+      "max_score": 10
+    }
+  ]
+}
